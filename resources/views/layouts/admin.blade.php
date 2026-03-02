@@ -167,21 +167,6 @@
 					</ul>
 				</li>
 				<li>
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="fadeIn animated bx bx-target-lock"></i>
-						</div>
-						<div class="menu-title">Key Focus Area</div>
-					</a>
-					<ul>
-						<li>
-							<a href="{{ route('admin.focus_areas.add') }}"><i class="bx bx-right-arrow-alt"></i>Add Focus Area</a>
-						</li>
-						<li>
-							<a href="{{ route('admin.focus_areas.index') }}"><i class="bx bx-right-arrow-alt"></i>All Focus Areas</a>
-						</li>
-					</ul>
-				</li>
-				<li>
 					<a href="{{ route('logo.create') }}">
 						<div class="parent-icon"><i class='bx bx-cog'></i>
 						</div>
