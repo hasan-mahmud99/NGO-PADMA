@@ -1,0 +1,14 @@
+PLEASE SAVE THESE IMAGES FROM THE CONVERSATION:
+
+1. Photo-1 (Outdoor meeting with people in circle) → Save as:
+   C:\Users\HP\Desktop\Web\TEST\NGO-CDDF\padma\public\img\meeting.jpg
+
+2. Photo-2 (Indoor meeting in pink room) → Save as:
+   C:\Users\HP\Desktop\Web\TEST\NGO-CDDF\padma\public\img\volunteer-meeting.jpg
+
+3. PADMA Logo (small square logo) → Save as:
+   C:\Users\HP\Desktop\Web\TEST\NGO-CDDF\padma\public\images\application\padma-logo.svg
+   OR if it's PNG/JPG format, save as:
+   C:\Users\HP\Desktop\Web\TEST\NGO-CDDF\padma\public\images\application\padma-logo.png
+
+After saving, refresh your browser to see the images appear on the website.
