@@ -582,8 +582,8 @@ PADMA
                     Join PADMA as a volunteer or supporter to help drive impactful initiatives in education, disaster management, health &amp; nutrition, and WASH. Together we can strengthen community resilience and expand opportunities for those most in need.
                 </p>
                 <div>
-                    <a href="{{ route('contact') }}" class="btn btn-logo btn-lg px-5 py-3 fw-bold shadow-lg" style="border-radius: 50px; text-transform: uppercase; letter-spacing: 1px;">
-                        <i class="fa-solid fa-user-plus me-2"></i> Register Now
+                    <a href="{{ route('volunterr.opportunities') }}" class="btn btn-logo btn-lg px-5 py-3 fw-bold shadow-lg" style="border-radius: 50px; text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fa-solid fa-user-plus me-2"></i> Join Us
                     </a>
                 </div>
             </div>
