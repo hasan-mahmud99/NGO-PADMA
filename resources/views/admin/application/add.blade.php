@@ -94,7 +94,7 @@
 
                     <div class="col-md-2 h6 text-end py-1">Fav Icon: </div>
                     <div class="col-md-10 py-1">
-                        <img src="{{ asset(isset($application->fav_icon)?'images/application/'.$application->fav_icon:'') }}" alt="" width="50">
+                        <img src="{{ favicon_url($application->fav_icon ?? null) }}" alt="" width="50">
                     </div>
                 </div>
             </div>

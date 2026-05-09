@@ -33,6 +33,7 @@ class TeamMemberController extends Controller
         $data = array(
             'name' => $request->name,
             'designation' => $request->designation,
+            'educational_qualification' => $request->educational_qualification,
             'department' => $request->department,
             'bio' => $request->bio,
             'photo' => $photoName,
@@ -101,6 +102,7 @@ class TeamMemberController extends Controller
         $data = array(
             'name' => $request->name,
             'designation' => $request->designation,
+            'educational_qualification' => $request->educational_qualification,
             'department' => $request->department,
             'bio' => $request->bio,
             'photo' => $photoName,

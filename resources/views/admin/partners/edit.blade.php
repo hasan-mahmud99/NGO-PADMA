@@ -23,7 +23,7 @@
                             @enderror
                         </div>
                         <div class="col-md-12">
-                            <label for="image" class="form-label">Image</label>
+                            <label for="image" class="form-label">Image <span class="text-muted small">(Optional)</span></label>
                             <input type="file" name="image" class="form-control @error('image') is-invalid @enderror">
                             <span class="text-info">Old Image: {{ $partner->image }}</span>
                             @error('image')

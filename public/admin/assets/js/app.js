@@ -114,6 +114,123 @@ $(function() {
       $('html').attr('class', 'color-sidebar sidebarcolor8');
     }
 
+    // Real-time Search Functionality
+    var allMenuItems = [];
+    
+    // Collect all menu items on page load
+    function collectMenuItems() {
+      allMenuItems = [];
+      $('#menu li a').each(function() {
+        var text = $(this).find('.menu-title').text().trim();
+        var href = $(this).attr('href');
+        var icon = $(this).find('[class*="bx"]').attr('class');
+        
+        if (text && href && href !== 'javascript:;' && href !== 'javascript:void(0);' && href !== '#') {
+          allMenuItems.push({
+            text: text,
+            href: href,
+            icon: icon
+          });
+        }
+        
+        // Also collect submenu items (Add/All links)
+        $(this).next('ul').find('a').each(function() {
+          var subText = $(this).text().trim().replace('Add ', '').replace('All ', '');
+          var mainText = text;
+          var fullText = mainText + ' - ' + $(this).text().trim();
+          var subHref = $(this).attr('href');
+          
+          if (subHref && subHref !== 'javascript:;' && subHref !== 'javascript:void(0);' && subHref !== '#') {
+            allMenuItems.push({
+              text: fullText,
+              href: subHref,
+              icon: 'bx bx-right-arrow-alt'
+            });
+          }
+        });
+      });
+    }
+    
+    // Initialize search functionality
+    $(function() {
+      collectMenuItems();
+      
+      var searchInput = $('.search-control');
+      var searchShowBtn = $('.search-show');
+      
+      // Create results container
+      var resultsContainer = $('<div class="search-results-dropdown" style="display:none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 400px; overflow-y: auto; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"></div>');
+      searchInput.parent().append(resultsContainer);
+      
+      // Search input handler
+      searchInput.on('keyup', function() {
+        var query = $(this).val().toLowerCase().trim();
+        
+        if (query.length === 0) {
+          resultsContainer.hide();
+          searchInput.removeClass('has-results');
+          return;
+        }
+        
+        // Filter menu items
+        var filtered = allMenuItems.filter(function(item) {
+          return item.text.toLowerCase().indexOf(query) !== -1;
+        });
+        
+        if (filtered.length === 0) {
+          resultsContainer.html('<div style="padding: 15px; text-align: center; color: #999;">No results found</div>');
+          searchInput.addClass('has-results');
+          resultsContainer.show();
+          return;
+        }
+        
+        // Build results HTML
+        var html = '';
+        filtered.forEach(function(item, index) {
+          if (index < 10) { // Limit to 10 results
+            html += '<a href="' + item.href + '" class="search-result-item" style="display: block; padding: 12px 15px; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: #333; transition: background 0.2s;">';
+            html += '<i class="' + item.icon + '" style="margin-right: 8px;"></i>';
+            html += '<span>' + item.text + '</span>';
+            html += '</a>';
+          }
+        });
+        
+        resultsContainer.html(html);
+        resultsContainer.show();
+        searchInput.addClass('has-results');
+        
+        // Add hover effects
+        $('.search-result-item').hover(
+          function() { $(this).css('background-color', '#f5f5f5'); },
+          function() { $(this).css('background-color', 'white'); }
+        );
+      });
+
+      // Navigate reliably even when input blur hides the dropdown quickly.
+      resultsContainer.on('mousedown', '.search-result-item', function(e) {
+        e.preventDefault();
+        var targetUrl = $(this).attr('href');
+        if (targetUrl && targetUrl !== '#') {
+          window.location.assign(targetUrl);
+        }
+      });
+      
+      // Close results on input blur
+      searchInput.on('blur', function() {
+        setTimeout(function() {
+          resultsContainer.hide();
+        }, 250);
+      });
+      
+      // Close results on escape key
+      $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') {
+          resultsContainer.hide();
+          searchInput.val('').removeClass('has-results');
+        }
+      });
+    });
+
 
 
 

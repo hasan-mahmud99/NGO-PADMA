@@ -39,7 +39,7 @@
                         </div>
                         
                         <div class="text-secondary" style="line-height: 1.8; text-align: justify;">
-                            {!! nl2br(e($news->description)) !!}
+                          {!! $news->description !!}
                         </div>
                         
                         <div class="mt-5 pt-4 border-top">

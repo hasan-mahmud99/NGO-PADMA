@@ -28,6 +28,10 @@
                             @enderror
                         </div>
                         <div class="col-md-12">
+                            <label for="educational_qualification" class="form-label">Educational Qualification (Optional)</label>
+                            <input type="text" name="educational_qualification" class="form-control" id="educational_qualification" placeholder="e.g. B.A, M.A, MBA">
+                        </div>
+                        <div class="col-md-12">
                             <label for="department" class="form-label">Department (Optional)</label>
                             <input type="text" name="department" class="form-control" id="department" placeholder="Enter Department">
                         </div>

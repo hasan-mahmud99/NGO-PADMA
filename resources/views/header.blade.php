@@ -1,9 +1,16 @@
 
 <div class="bg-white sticky-top shadow-sm">
   <div class="container">
+        @php
+            $appSetting = application();
+            $mainLogoFile = $appSetting->main_logo ?? null;
+            $mainLogoUrl = ($mainLogoFile && file_exists(public_path('images/application/' . $mainLogoFile)))
+                ? asset('images/application/' . $mainLogoFile)
+                : asset('img/Padma_logo.jpg');
+        @endphp
     <nav class="navbar navbar-expand-lg navbar-light py-2">
         <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-            <img src="{{ asset('img/Padma_logo.jpg') }}" alt="PADMA Logo" style="height: 40px; width: auto; object-fit: contain;">
+                        <img src="{{ $mainLogoUrl }}" alt="PADMA Logo" style="height: 40px; width: auto; object-fit: contain;">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -28,6 +35,7 @@
                         </a>
                         <ul class="dropdown-menu shadow border-0" aria-labelledby="aboutDropdown">
                             <li><a class="dropdown-item py-2" href="{{ route('about.us') }}">About PADMA</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('about.objectives') }}">Objectives</a></li>
                             <li><a class="dropdown-item py-2" href="{{ route('vision.mission') }}">Mission, Vision & Values</a></li>
                             <li><a class="dropdown-item py-2" href="{{ route('team.members') }}">Members</a></li>
                             <li><a class="dropdown-item py-2" href="{{ route('cheif.message') }}">Message of the Executive</a></li>

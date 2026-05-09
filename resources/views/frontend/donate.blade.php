@@ -11,8 +11,8 @@
             <li class="text-warning">Get Involved</li>
         </ol>
       </div>
-      <h2 class="text-white fw-bold">Make a Donation</h2>
-      <p class="text-light">Your contribution can change a life today.</p>
+    <h2 class="text-white fw-bold">Give With Purpose</h2>
+    <p class="text-light">Your generosity helps families rebuild, learn, and thrive.</p>
     </div>
   </section>
   <!-- End Breadcrumbs -->
@@ -26,23 +26,23 @@
                 <img src="{{ asset('img/donation.jpg') }}" class="img-fluid rounded shadow-lg" alt="Donation Cause" style="width:100%; object-fit: cover; height: 400px;">
             </div>
             <div class="col-lg-6 mt-4 mt-lg-0">
-                <h6 class="text-uppercase text-danger fw-bold mb-2">Join Our Mission</h6>
-                <h2 class="fw-bold text-dark mb-4">We Need Your Support to Create Impact</h2>
+                <h6 class="text-uppercase text-danger fw-bold mb-2">Be The Change</h6>
+                <h2 class="fw-bold text-dark mb-4">Your Support Powers Lasting Community Impact</h2>
                 <p class="text-secondary lead">
-                    Every donation, big or small, helps us provide essential resources to those in need. From education to disaster relief, your generosity fuels our efforts to build a better future for the community.
+                    Every contribution helps PADMA deliver practical support where it matters most. Together we can protect lives, strengthen livelihoods, and open new opportunities for the next generation.
                 </p>
                 <div class="mt-4">
                     <div class="d-flex align-items-center mb-3">
                         <i class="fa-solid fa-check-circle text-success fs-4 me-3"></i>
-                        <span class="fs-5">Support Educational Programs</span>
+                        <span class="fs-5">Expand access to learning and skills</span>
                     </div>
                     <div class="d-flex align-items-center mb-3">
                         <i class="fa-solid fa-check-circle text-success fs-4 me-3"></i>
-                        <span class="fs-5">Disaster Relief & Rehabilitation</span>
+                        <span class="fs-5">Respond faster during emergencies</span>
                     </div>
                     <div class="d-flex align-items-center">
                         <i class="fa-solid fa-check-circle text-success fs-4 me-3"></i>
-                        <span class="fs-5">Healthcare & Nutrition</span>
+                        <span class="fs-5">Improve health, nutrition, and dignity</span>
                     </div>
                 </div>
             </div>
@@ -92,7 +92,7 @@
             <div class="col-md-8">
                  <div class="card border shadow-sm">
                     <div class="card-header bg-danger text-white">
-                        <h4 class="mb-0"><i class="fa-solid fa-hand-holding-heart me-2"></i> Submit Donation Details</h4>
+                        <h4 class="mb-0"><i class="fa-solid fa-hand-holding-heart me-2"></i> Share Your Donation Details</h4>
                     </div>
                     <div class="card-body p-4">
                         @if (session()->has('success'))
@@ -192,12 +192,12 @@
                             <div class="alert alert-warning d-flex align-items-center" role="alert">
                                 <i class="fa-solid fa-triangle-exclamation me-2 fs-4"></i>
                                 <div>
-                                    Please send the money to the selected account number first, then copy the <strong>Transaction ID</strong> and paste it here to confirm your donation.
+                                    Please complete your transfer first, then submit the <strong>Transaction ID</strong> so we can verify and acknowledge your support quickly.
                                 </div>
                             </div>
 
                             <button type="submit" class="btn btn-danger btn-lg w-100 py-3 fw-bold text-uppercase shadow-sm">
-                                <i class="fa-solid fa-paper-plane me-2"></i> Confirm Donation
+                                <i class="fa-solid fa-paper-plane me-2"></i> Submit Donation
                             </button>
                         </form>
                     </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 class applicationController extends Controller
 {
@@ -57,9 +58,28 @@ class applicationController extends Controller
             {
                 @unlink(public_path('images/application/' . $application->fav_icon));
             }
-            $fev_icon_path = public_path('images/application/');
-            $fev_icon_name= rand(100000, 999999)."fev_icon." . $fev_icon->getClientOriginalExtension();
-            $fev_icon->move($fev_icon_path, $fev_icon_name);
+            $fev_icon_extension = strtolower($fev_icon->getClientOriginalExtension());
+            $fev_icon_name= 'favicond.' . $fev_icon_extension;
+            $rootPublicPath = public_path();
+
+            // Remove previous fixed favicon variants from root before saving the new file.
+            foreach (['jpg', 'jpeg', 'png', 'ico', 'svg', 'webp'] as $oldExt) {
+                $oldFavPath = $rootPublicPath . DIRECTORY_SEPARATOR . 'favicond.' . $oldExt;
+                if (File::exists($oldFavPath)) {
+                    @unlink($oldFavPath);
+                }
+            }
+
+            $fev_icon->move($rootPublicPath, $fev_icon_name);
+
+            // Backward compatibility: some deployments still reference /public/favicond.jpg.
+            // Keep a jpg alias so favicon continues to work during/after deployment transitions.
+            $uploadedFavPath = $rootPublicPath . DIRECTORY_SEPARATOR . $fev_icon_name;
+            $legacyJpgPath = $rootPublicPath . DIRECTORY_SEPARATOR . 'favicond.jpg';
+            if (File::exists($uploadedFavPath) && $legacyJpgPath !== $uploadedFavPath) {
+                @copy($uploadedFavPath, $legacyJpgPath);
+            }
+
             $fev_icon_path_name = $fev_icon_name;
         }
         else

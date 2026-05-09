@@ -22,9 +22,9 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-8 col-12 mx-auto text-center">
-                        <h6 class="text-warning text-center">We need your cooperation</h6>
-                        <h1 class="text-white text-center">Join our fundraising campaign and make a difference today! Together, let's create a brighter future for those in need</h1>
-                        <a href="" class="btn btn-primary mt-3"><i class="fa-solid fa-link"></i> Join our Fundraising Campaign</a>
+                        <h6 class="text-warning text-center">Together we can do more</h6>
+                        <h1 class="text-white text-center">Join our fundraising effort to turn compassion into action and hope into lasting change.</h1>
+                        <a href="{{ route('donate') }}" class="btn btn-primary mt-3"><i class="fa-solid fa-link"></i> Support This Campaign</a>
                     </div>
                 </div>
             </div>

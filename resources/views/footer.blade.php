@@ -1,11 +1,36 @@
 {{-- Footer started --}}
+@php
+    $appSetting = application();
+    $mainLogoFile = $appSetting->main_logo ?? null;
+    $mainLogoUrl = ($mainLogoFile && file_exists(public_path('images/application/' . $mainLogoFile)))
+        ? asset('images/application/' . $mainLogoFile)
+        : asset('images/application/padma-logo.svg');
+
+    $footerContact = footer_contact();
+
+    $socialLinks = [
+        'facebook' => $appSetting->facebook ?? null,
+        'twitter' => $appSetting->twitter ?? null,
+        'instagram' => $appSetting->instagram ?? null,
+        'youtube' => $appSetting->youtube ?? null,
+    ];
+
+    foreach ($socialLinks as $key => $url) {
+        $url = is_string($url) ? trim($url) : null;
+        if (!$url) {
+            $socialLinks[$key] = null;
+            continue;
+        }
+        $socialLinks[$key] = preg_match('/^https?:\/\//i', $url) ? $url : 'https://' . ltrim($url, '/');
+    }
+@endphp
 <footer class="pt-5 pb-3" style="background-color: #0f4c59; color: #fff;">
     <div class="container">
         <div class="row gy-4">
             {{-- logo and short description --}}
             <div class="col-lg-3 col-md-6">
                 <div class="mb-3">
-                    <img src="{{ asset('images/application/padma-logo.svg') }}" alt="Logo" style="height: 60px; width: auto; background: #fff; padding: 5px; border-radius: 4px;">
+                    <img src="{{ $mainLogoUrl }}" alt="Logo" style="height: 60px; width: auto; background: #fff; padding: 5px; border-radius: 4px;">
                 </div>
                 <p class="text-white-50 small text-justify">
                     PADMA (Polly Advancement & Disaster Management Association) is a community-focused organization working to improve lives in disaster-prone and underserved areas through education, disaster management, health & nutrition, and WASH initiatives.
@@ -50,23 +75,33 @@
                 <ul class="list-unstyled text-white-50 small">
                     <li class="mb-3 d-flex">
                         <i class="fas fa-map-marker-alt mt-1 me-2" style="color:#f87171;"></i>
-                        <span>Birgaon Bazar, P.O: Birgaon Bazar-3001, P.S: Shantiganj, District: Sunamganj, Bangladesh</span>
+                        <span>{{ $footerContact->address ?? '' }}</span>
                     </li>
                     <li class="mb-3 d-flex">
                         <i class="fas fa-phone-alt mt-1 me-2" style="color:#f87171;"></i>
-                        <span>01712-330109</span>
+                        <span>{{ $footerContact->mobile ?? '' }}</span>
                     </li>
                     <li class="mb-3 d-flex">
                         <i class="fas fa-thin fa-envelope mt-1 me-2" style="color:#f87171;"></i>
-                        <span>sazzadpadma@gmail.com</span>
+                        <span>{{ $footerContact->email ?? '' }}</span>
                     </li>
                 </ul>
-                <div class="mt-3">
-                    <a href="{{ application()->facebook }}" target="_blank" class="text-white me-3 footer-social"><i class="fab fa-facebook-f"></i></a>
-                    <a href="{{ application()->twitter }}" target="_blank" class="text-white me-3 footer-social"><i class="fab fa-twitter"></i></a>
-                    <a href="{{ application()->instagram }}" target="_blank" class="text-white me-3 footer-social"><i class="fab fa-instagram"></i></a>
-                    <a href="{{ application()->youtube }}" target="_blank" class="text-white footer-social"><i class="fab fa-youtube"></i></a>
+                @if($socialLinks['facebook'] || $socialLinks['twitter'] || $socialLinks['instagram'] || $socialLinks['youtube'])
+                <div class="mt-3 d-flex align-items-center gap-3">
+                    @if($socialLinks['facebook'])
+                        <a href="{{ $socialLinks['facebook'] }}" target="_blank" rel="noopener noreferrer" class="text-white footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    @endif
+                    @if($socialLinks['twitter'])
+                        <a href="{{ $socialLinks['twitter'] }}" target="_blank" rel="noopener noreferrer" class="text-white footer-social" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    @endif
+                    @if($socialLinks['instagram'])
+                        <a href="{{ $socialLinks['instagram'] }}" target="_blank" rel="noopener noreferrer" class="text-white footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    @endif
+                    @if($socialLinks['youtube'])
+                        <a href="{{ $socialLinks['youtube'] }}" target="_blank" rel="noopener noreferrer" class="text-white footer-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    @endif
                 </div>
+                @endif
             </div>
         </div>
     </div>

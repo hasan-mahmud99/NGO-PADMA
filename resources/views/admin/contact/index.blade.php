@@ -55,12 +55,14 @@
                                     @endif
                                 </td>
                                 <td class="text-center align-middle">
-                                    <a href="{{ route('contact.edit', $contact->id) }}" class="btn btn-sm btn-primary text-white">
-                                        <i class="fadeIn animated bx bx-edit"></i>
-                                    </a>
-                                    <a href="{{ route('contact.delete', $contact->id) }}" class="btn btn-sm btn-danger text-white" onclick="return confirm('Are you sure you want to delete this contact?')">
-                                        <i class="fadeIn animated bx bx-trash-alt"></i>
-                                    </a>
+                                    <div class="d-inline-flex align-items-center gap-2">
+                                        <a href="{{ route('contact.edit', $contact->id) }}" class="btn btn-sm btn-primary text-white px-2 py-1" title="Edit">
+                                            <i class="fadeIn animated bx bx-edit"></i>
+                                        </a>
+                                        <a href="{{ route('contact.delete', $contact->id) }}" class="btn btn-sm btn-danger text-white px-2 py-1" title="Delete" onclick="return confirm('Are you sure you want to delete this contact?')">
+                                            <i class="fadeIn animated bx bx-trash-alt"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                             @empty

@@ -1,6 +1,35 @@
 @extends('layouts.admin')
 
 @section('content')
+<style>
+    .app-actions {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+    }
+    .app-actions .btn {
+        min-width: 36px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        border: 0;
+    }
+    .app-actions .btn i {
+        font-size: 18px;
+        line-height: 1;
+    }
+    .app-actions .btn-warning {
+        color: #1f2937 !important;
+        background-color: #facc15;
+    }
+    .app-actions .btn-success,
+    .app-actions .btn-danger {
+        color: #ffffff !important;
+    }
+</style>
 <div class="row">
     <div class="col-md-12 mx-auto">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -72,7 +101,7 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <div class="btn-group" role="group">
+                                    <div class="app-actions" role="group" aria-label="Application actions">
                                         @if($app->status == 'pending')
                                             <a href="{{ route('volunteers.applications.approve', $app->id) }}" 
                                                class="btn btn-sm btn-success" 

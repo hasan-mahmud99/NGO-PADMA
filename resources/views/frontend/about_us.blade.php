@@ -18,25 +18,24 @@
   </section>
   <!-- End Breadcrumbs -->
 
-    <!-- ======= Contact Section ======= -->
-  <section id="about" class="contact bg-light py-5">
-    <div class="container bg-white shadow rounded p-5" data-aos="fade-up">
-
-      <div class="row align-items-center">
-        <div class="col-lg-6 mb-4 mb-lg-0">
-             <img src="{{ asset('img/about-padma.jpg') }}" onerror="this.src='{{ asset('img/slider/slider-1.jpg') }}'" class="img-fluid rounded shadow" alt="About PADMA">
-        </div>
-        <div class="col-lg-6">
-            <h6 class="text-uppercase text-danger fw-bold mb-2">Our Story</h6>
-            <h2 class="fw-bold mb-4">Empowering Communities Since 1998</h2>
-            <p class="lead text-secondary" style="text-align:justify;">
-                {{ $about_us->description }}
+  <!-- ======= About Content ======= -->
+  <section id="about" class="bg-light py-5">
+    <div class="container" data-aos="fade-up">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="bg-white shadow-sm rounded-4 p-4 p-lg-5 border-top" style="border-color:#ef233c !important; border-top-width:5px !important;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+              <h6 class="text-uppercase fw-bold mb-2 mb-lg-0" style="color:#ef233c; letter-spacing:.08em;">Background</h6>
+              <a href="{{ route('about.objectives') }}" class="btn btn-outline-dark rounded-pill px-4">Read Objectives</a>
+            </div>
+            <h2 class="fw-bold mb-4">About PADMA</h2>
+            <p class="lead text-secondary mb-0" style="text-align:justify; line-height:1.9;">
+                {!! $about_us->description !!}
             </p>
-            <a href="{{ route('vision.mission') }}" class="btn btn-primary mt-3">Read Our Mission</a>
+          </div>
         </div>
       </div>
-
     </div>
-  </section><!-- End Contact Section -->
+  </section>
 
 @endsection

@@ -20,10 +20,20 @@ class aboutusController extends Controller
             'description' => 'required',
         ]);
 
-        $matchThese = ['id' => 1];
-        DB::table('about_us')->updateOrInsert($matchThese, [
-            'description' => $request->description,
-        ]);
+        $exists = DB::table('about_us')->where('id', 1)->exists();
+        if ($exists) {
+            DB::table('about_us')->where('id', 1)->update([
+                'description' => $request->description,
+                'updated_at' => now(),
+            ]);
+        } else {
+            DB::table('about_us')->insert([
+                'id' => 1,
+                'description' => $request->description,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
 
         return redirect()->back()->with('success','Successfully Added');
     }

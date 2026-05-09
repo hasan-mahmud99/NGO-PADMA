@@ -4,9 +4,31 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class frontController extends Controller
 {
+    private function verifyRecaptchaToken(?string $token, ?string $remoteIp = null): bool
+    {
+        $secret = config('services.recaptcha.secret_key');
+
+        if (empty($secret) || empty($token)) {
+            return false;
+        }
+
+        try {
+            $response = Http::asForm()->timeout(10)->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secret,
+                'response' => $token,
+                'remoteip' => $remoteIp,
+            ]);
+
+            return (bool) data_get($response->json(), 'success', false);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
     // about us
     public function about_us(){
         $about_us = DB::table('about_us')->first();
@@ -18,12 +40,25 @@ class frontController extends Controller
         return view('frontend.about_us',compact('about_us'));
     }
 
+    // objectives
+    public function objectives(){
+        $objectives = DB::table('objectives')->orderBy('order', 'asc')->get();
+        return view('frontend.objectives', compact('objectives'));
+    }
+
     // Subscribe
     public function subscribe(Request $request){
         $validatedData = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|unique:subscribe|max:255',
+            'g-recaptcha-response' => 'required',
         ]);
+
+        if (!$this->verifyRecaptchaToken($request->input('g-recaptcha-response'), $request->ip())) {
+            return redirect()->back()->withInput()->withErrors([
+                'g-recaptcha-response' => 'CAPTCHA verification failed. Please try again.',
+            ]);
+        }
 
         $subscribe = array([
             'name' => $request->name,
@@ -50,9 +85,10 @@ class frontController extends Controller
     // team members
     public function teamMembers(){
         $committee = DB::table('executive_committee')->orderBy('order', 'asc')->get();
-        $team = DB::table('team_members')->orderBy('order', 'asc')->get();
-        $chief_message = DB::table('chief_executive_message')->first();
-        return view('frontend.team_members', compact('team', 'committee', 'chief_message'));
+        $advisory = DB::table('advisory_committees')->orderBy('order', 'asc')->get();
+        $staffStrength = DB::table('staff_strengths')->orderBy('order', 'asc')->get();
+
+        return view('frontend.team_members', compact('committee', 'advisory', 'staffStrength'));
     }
 
     // origin and legal affilation
@@ -335,8 +371,15 @@ class frontController extends Controller
             'name' => 'required',
             'email' => 'required',
             'subject' => 'required',
-            'message' => 'required'
+            'message' => 'required',
+            'g-recaptcha-response' => 'required',
         ]);
+
+        if (!$this->verifyRecaptchaToken($request->input('g-recaptcha-response'), $request->ip())) {
+            return redirect()->back()->withInput()->withErrors([
+                'g-recaptcha-response' => 'CAPTCHA verification failed. Please try again.',
+            ]);
+        }
 
         $message = array([
             'name' => $request->name,

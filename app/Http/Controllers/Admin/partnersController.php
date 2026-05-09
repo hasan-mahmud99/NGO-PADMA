@@ -17,7 +17,7 @@ class partnersController extends Controller
     public function store(Request $request){
         $validatedData = $request->validate([
             'name' => 'required',
-            'image' => 'required|mimes:jpg,png,gif,jpeg',
+            'image' => 'nullable|mimes:jpg,png,gif,jpeg',
         ]);
 
         $partnerImg = '';

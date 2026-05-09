@@ -63,6 +63,12 @@
                                     <div class="ms-3">
                                         <h4 class="mb-0" style="font-size:1.8rem;line-height:1.1;font-weight:700;color:#1f2937;">{{ $item->name }}</h4>
                                         <small class="text-muted">{{ $item->designation }}</small>
+                                        @if($item->educational_qualification)
+                                        <div><small class="text-secondary">{{ $item->educational_qualification }}</small></div>
+                                        @endif
+                                        @if($item->occupation)
+                                        <div><small class="text-secondary">{{ $item->occupation }}</small></div>
+                                        @endif
                                     </div>
                                 </div>
 

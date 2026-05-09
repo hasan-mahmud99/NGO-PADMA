@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\aboutusController;
+use App\Http\Controllers\Admin\AdvisoryCommitteeController;
 use App\Http\Controllers\Admin\applicationController;
 use App\Http\Controllers\Admin\ChiefMessageController;
 use App\Http\Controllers\Admin\DonationController;
@@ -18,7 +19,6 @@ use App\Http\Controllers\Admin\newsController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\partnersController;
 use App\Http\Controllers\Admin\PaymentMethodController;
-use App\Http\Controllers\Admin\policyController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\projectArchiveController;
@@ -26,8 +26,9 @@ use App\Http\Controllers\Admin\projectController;
 use App\Http\Controllers\Admin\sliderController;
 use App\Http\Controllers\Admin\StoryController;
 use App\Http\Controllers\Admin\subscribeController;
-use App\Http\Controllers\Admin\StrategicPlanController;
+use App\Http\Controllers\Admin\StaffStrengthController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\Admin\objectivesController;
 use App\Http\Controllers\Admin\VolunteerController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,8 @@ Route::group(['prefix' => 'admin'], function () {
 
 Route::get('/admin/home', [HomeController::class, 'index'])->middleware('auth')->name('admin.home');
 Route::get('admin/dashboard', [HomeController::class, 'index'])->middleware('auth')->name('admin.dashboard');
+Route::get('/admin/change-password', [HomeController::class, 'showChangePassword'])->middleware('auth')->name('admin.change-password');
+Route::post('/admin/change-password', [HomeController::class, 'updatePassword'])->middleware('auth')->name('admin.update-password');
 
 // Some auth flows still redirect to /home after login.
 // Keep this as a thin shim to the admin dashboard.
@@ -112,6 +115,14 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('about/us/add', [aboutusController::class, 'create'])->name('about.us.create');
     Route::post('about/us/store', [aboutusController::class, 'store'])->name('about.us.store');
 
+    // __ Objectives __//
+    Route::get('objectives', [objectivesController::class, 'index'])->name('objectives.index');
+    Route::get('objectives/create', [objectivesController::class, 'create'])->name('objectives.create');
+    Route::post('objectives/store', [objectivesController::class, 'store'])->name('objectives.store');
+    Route::get('objectives/edit/{id}', [objectivesController::class, 'edit'])->name('objectives.edit');
+    Route::put('objectives/update/{id}', [objectivesController::class, 'update'])->name('objectives.update');
+    Route::get('objectives/delete/{id}', [objectivesController::class, 'destroy'])->name('objectives.delete');
+
     // __Mission and Vision__//
     Route::get('/mission/vision/create', [missionController::class, 'create'])->name('mission.vision.create');
     Route::post('/mission/vision/store', [missionController::class, 'store'])->name('mission.vision.store');
@@ -139,22 +150,6 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('project/archive/delete/{id}', [projectArchiveController::class, 'destroy'])->name('project.archive.delete');
     Route::get('project/archive/edit/{id}', [projectArchiveController::class, 'edit'])->name('project.archive.edit');
     Route::post('project/archive/update/{id}', [projectArchiveController::class, 'update'])->name('project.archive.update');
-
-    // __Policy & Guideline __//
-    Route::get('policy/create', [policyController::class, 'create'])->name('policy.create');
-    Route::post('policy/store', [policyController::class, 'store'])->name('policy.store');
-    Route::get('policy/index', [policyController::class, 'index'])->name('policy.index');
-    Route::get('policy/delete/{id}', [policyController::class, 'destroy'])->name('policy.delete');
-    Route::get('policy/edit/{id}', [policyController::class, 'edit'])->name('policy.edit');
-    Route::post('policy/update/{id}', [policyController::class, 'update'])->name('policy.update');
-
-    // __ Strategic Plan __//
-    Route::get('strategic-plans/create', [StrategicPlanController::class, 'create'])->name('strategic_plans.create');
-    Route::post('strategic-plans/store', [StrategicPlanController::class, 'store'])->name('strategic_plans.store');
-    Route::get('strategic-plans/index', [StrategicPlanController::class, 'index'])->name('strategic_plans.index');
-    Route::get('strategic-plans/delete/{id}', [StrategicPlanController::class, 'destroy'])->name('strategic_plans.delete');
-    Route::get('strategic-plans/edit/{id}', [StrategicPlanController::class, 'edit'])->name('strategic_plans.edit');
-    Route::post('strategic-plans/update/{id}', [StrategicPlanController::class, 'update'])->name('strategic_plans.update');
 
     // __Publications __//
     Route::get('publications/add', [PublicationController::class, 'add'])->name('publications.add');
@@ -187,6 +182,22 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('executive/delete/{id}', [ExecutiveCommitteeController::class, 'destroy'])->name('executive.delete');
     Route::get('executive/edit/{id}', [ExecutiveCommitteeController::class, 'edit'])->name('executive.edit');
     Route::post('executive/update/{id}', [ExecutiveCommitteeController::class, 'update'])->name('executive.update');
+
+    // __ Advisory Committee __//
+    Route::get('advisory/add', [AdvisoryCommitteeController::class, 'add'])->name('advisory.add');
+    Route::post('advisory/store', [AdvisoryCommitteeController::class, 'store'])->name('advisory.store');
+    Route::get('advisory/index', [AdvisoryCommitteeController::class, 'index'])->name('advisory.index');
+    Route::get('advisory/delete/{id}', [AdvisoryCommitteeController::class, 'destroy'])->name('advisory.delete');
+    Route::get('advisory/edit/{id}', [AdvisoryCommitteeController::class, 'edit'])->name('advisory.edit');
+    Route::post('advisory/update/{id}', [AdvisoryCommitteeController::class, 'update'])->name('advisory.update');
+
+    // __ Staff Strength __//
+    Route::get('staff/add', [StaffStrengthController::class, 'add'])->name('staff.add');
+    Route::post('staff/store', [StaffStrengthController::class, 'store'])->name('staff.store');
+    Route::get('staff/index', [StaffStrengthController::class, 'index'])->name('staff.index');
+    Route::get('staff/delete/{id}', [StaffStrengthController::class, 'destroy'])->name('staff.delete');
+    Route::get('staff/edit/{id}', [StaffStrengthController::class, 'edit'])->name('staff.edit');
+    Route::post('staff/update/{id}', [StaffStrengthController::class, 'update'])->name('staff.update');
 
     // __ Team Members __//
     Route::get('team/add', [TeamMemberController::class, 'add'])->name('team.add');

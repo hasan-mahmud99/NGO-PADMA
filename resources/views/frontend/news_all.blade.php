@@ -32,7 +32,7 @@
                                 {{ date("d/m/Y  h:i:s a") }}
                             </p>
                             <p class="card-text py-3 text-start">
-                                {{ Str::limit($data->description,75,"...") }}
+                              {{ Str::limit(strip_tags($data->description),75,"...") }}
                             </p>
                             <p class="text-start">
                                 <a href="{{ route('latest.news.view',$data->id) }}" class="text-primary"><i class="fa fa-arrow-right" aria-hidden="true"></i> Read More</a>

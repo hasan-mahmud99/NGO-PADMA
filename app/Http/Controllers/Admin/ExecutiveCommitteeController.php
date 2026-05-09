@@ -33,6 +33,8 @@ class ExecutiveCommitteeController extends Controller
         $data = array(
             'name' => $request->name,
             'designation' => $request->designation,
+            'educational_qualification' => $request->educational_qualification,
+            'occupation' => $request->occupation,
             'bio' => $request->bio,
             'photo' => $photoName,
             'facebook' => $request->facebook,
@@ -100,6 +102,8 @@ class ExecutiveCommitteeController extends Controller
         $data = array(
             'name' => $request->name,
             'designation' => $request->designation,
+            'educational_qualification' => $request->educational_qualification,
+            'occupation' => $request->occupation,
             'bio' => $request->bio,
             'photo' => $photoName,
             'facebook' => $request->facebook,

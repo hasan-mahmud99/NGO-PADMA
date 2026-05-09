@@ -27,6 +27,14 @@
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
+                        <div class="col-md-6">
+                            <label for="educational_qualification" class="form-label">Educational Qualification (Optional)</label>
+                            <input type="text" name="educational_qualification" class="form-control" id="educational_qualification" placeholder="e.g. B.A, B.S.S, LLB">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="occupation" class="form-label">Occupation (Optional)</label>
+                            <input type="text" name="occupation" class="form-control" id="occupation" placeholder="e.g. Social worker, Business">
+                        </div>
                         <div class="col-md-12">
                             <label for="img" class="form-label">Photo</label>
                             <input type="file" name="photo" class="form-control @error('photo') is-invalid @enderror" id="img">
