@@ -1,9 +1,12 @@
 {
     "name": "laravel/laravel",
     "type": "project",
-    "description": "The Laravel Framework.",
+    "description": "PADMA NGO website and admin dashboard (Laravel).",
     "keywords": [
-        "framework",
+        "ngo",
+        "padma",
+        "website",
+        "cms",
         "laravel"
     ],
     "license": "MIT",
