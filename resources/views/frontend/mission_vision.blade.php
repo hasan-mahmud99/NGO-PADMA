@@ -49,7 +49,7 @@
                         </div>
                         <h3 class="card-title fw-bold mb-3">Our <span class="text-danger">Mission</span></h3>
                          <p class="card-text text-muted" style="text-align: justify;">
-                            {{ $mission_vision->mission ?? 'To empower communities through sustainable development, education, and disaster resilience.' }}
+                            {!! $mission_vision->mission ?? 'To empower communities through sustainable development, education, and disaster resilience.' !!}
                         </p>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                         </div>
                         <h3 class="card-title fw-bold mb-3">Our <span class="text-info">Vision</span></h3>
                         <p class="card-text text-muted" style="text-align: justify;">
-                             {{ $mission_vision->vision ?? 'A resilient society where every individual has equal opportunity and lives with dignity.' }}
+                                {!! $mission_vision->vision ?? 'A resilient society where every individual has equal opportunity and lives with dignity.' !!}
                         </p>
                     </div>
                 </div>
@@ -84,9 +84,18 @@
                             </span>
                         </div>
                         <h3 class="card-title fw-bold mb-3">Our <span class="text-success">Values</span></h3>
+                        @php
+                            $valuesText = $mission_vision->values ?? '';
+                            $hasHtmlValues = $valuesText && $valuesText !== strip_tags($valuesText);
+                        @endphp
+                        @if($hasHtmlValues)
+                            <div class="text-muted text-start" style="text-align: justify;">
+                                {!! $valuesText !!}
+                            </div>
+                        @else
                         <div class="d-flex flex-wrap justify-content-center gap-2">
                             @if(isset($mission_vision->values))
-                                @foreach(explode(',', $mission_vision->values) as $value)
+                                @foreach(array_filter(preg_split('/[\r\n,]+/', $mission_vision->values)) as $value)
                                     <span class="badge bg-light text-dark border border-success rounded-pill px-3 py-2">{{ trim($value) }}</span>
                                 @endforeach
                             @else
@@ -95,6 +104,7 @@
                                 <span class="badge bg-light text-dark border border-success rounded-pill px-3 py-2">Innovation</span>
                             @endif
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

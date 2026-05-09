@@ -48,6 +48,12 @@
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-1">{{ $member->name }}</h5>
                     <span class="text-primary small d-block mb-3 text-uppercase fw-semibold">{{ $member->designation ?? 'Committee Member' }}</span>
+                   @if($member->educational_qualification)
+                  <p class="mb-1 small text-muted"><strong>Qualification:</strong> {{ $member->educational_qualification }}</p>
+                   @endif
+                   @if($member->occupation)
+                  <p class="mb-2 small text-muted"><strong>Occupation:</strong> {{ $member->occupation }}</p>
+                   @endif
                      @if($member->bio)
                     <p class="card-text text-muted small">{{ Str::limit($member->bio, 100) }}</p>
                      @endif

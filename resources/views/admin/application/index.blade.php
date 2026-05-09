@@ -39,7 +39,7 @@
                                     <img src="{{ asset('images/application/'.$data->main_logo) }}" alt="" width="50">
                                 </td>
                                 <td class="align-middle">
-                                    <img src="{{ asset('images/application/'.$data->fav_icon) }}" alt="" width="50">
+                                    <img src="{{ favicon_url($data->fav_icon ?? null) }}" alt="" width="50">
                                 </td>
                                 <td class="align-middle">{{ $data->facebook }}</td>
                                 <td class="align-middle">{{ $data->twitter }}</td>

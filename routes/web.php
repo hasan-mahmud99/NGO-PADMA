@@ -5,6 +5,31 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/admin.php';
+
+Route::get('/favicon.ico', function () {
+    $application = DB::table('applications')->first();
+    $candidates = [];
+
+    if (!empty($application?->fav_icon)) {
+        $candidates[] = public_path($application->fav_icon);
+        $candidates[] = public_path('images/application/' . $application->fav_icon);
+    }
+
+    foreach (['favicond.ico', 'favicond.png', 'favicond.jpg', 'favicond.jpeg', 'favicon.ico'] as $fallbackFile) {
+        $candidates[] = public_path($fallbackFile);
+    }
+
+    foreach ($candidates as $candidatePath) {
+        if (file_exists($candidatePath)) {
+            return response()->file($candidatePath, [
+                'Cache-Control' => 'public, max-age=86400',
+            ]);
+        }
+    }
+
+    abort(404);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Clints Routes
@@ -71,19 +96,22 @@ Route::get('/', function () {
     $programs = DB::table('programs')->orderBy('created_at', 'desc')->take(8)->get();
     $mission_vision = DB::table('mission_vision')->first();
     $impact = DB::table('impact')->orderBy('order', 'asc')->get();
+    $staff_total = (int) (DB::table('staff_strengths')->where('category', 'Total')->value('total') ?? 37);
+    $years_experience = now()->year - 1998;
     $chief_msg = DB::table('chief_executive_message')->first();
     $team_members = DB::table('team_members')->orderBy('order', 'asc')->take(8)->get();
     $about_us = DB::table('about_us')->first();
     $stories = DB::table('stories')->orderBy('created_at', 'desc')->take(6)->get();
     $partners = DB::table('partners')->get();
 
-    return view('home', compact('slider', 'project', 'news', 'gallery', 'application', 'programs', 'mission_vision', 'impact', 'chief_msg', 'team_members', 'about_us', 'stories', 'partners'));
+    return view('home', compact('slider', 'project', 'news', 'gallery', 'application', 'programs', 'mission_vision', 'impact', 'chief_msg', 'team_members', 'about_us', 'stories', 'partners', 'staff_total', 'years_experience'));
 });
 
 Route::post('user/subscribe', [frontController::class, 'subscribe'])->name('user.subscribe');
 
 // About us
 Route::get('about/us', [frontController::class, 'about_us'])->name('about.us');
+Route::get('about/objectives', [frontController::class, 'objectives'])->name('about.objectives');
 Route::get('mission/vision', [frontController::class, 'vision_mission'])->name('vision.mission');
 Route::get('about/us/team/members', [frontController::class, 'teamMembers'])->name('team.members');
 Route::get('origin/affilation', [frontController::class, 'origin_affilation'])->name('origin_affilation');

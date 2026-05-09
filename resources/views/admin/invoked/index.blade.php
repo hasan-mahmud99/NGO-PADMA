@@ -39,12 +39,14 @@
                                         {{ $value->file }}
                                     </td>
                                     <td>
-                                        <a href="{{ route('invoked.edit',$value->id) }}" class="btn btn-sm btn-primary text-white text-center">
-                                            <i class="fadeIn animated bx bx-edit"></i>
-                                        </a>
-                                        <a href="{{ route('invoked.delete',$value->id) }}" class="btn btn-sm btn-danger text-white text-center">
-                                            <i class="fadeIn animated bx bx-trash-alt"></i>
-                                        </a>
+                                        <div class="d-inline-flex align-items-center gap-2">
+                                            <a href="{{ route('invoked.edit',$value->id) }}" class="btn btn-sm btn-primary text-white text-center px-2 py-1" title="Edit">
+                                                <i class="fadeIn animated bx bx-edit"></i>
+                                            </a>
+                                            <a href="{{ route('invoked.delete',$value->id) }}" class="btn btn-sm btn-danger text-white text-center px-2 py-1" title="Delete">
+                                                <i class="fadeIn animated bx bx-trash-alt"></i>
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

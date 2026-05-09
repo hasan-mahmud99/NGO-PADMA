@@ -7,7 +7,16 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 	<!--favicon-->
-	<link rel="icon" href="{{ asset('img/Padma_logo.jpg') }}" type="image/x-icon" />
+	@php
+		$adminAppSetting = application();
+		$adminLogoFile = $adminAppSetting->main_logo ?? null;
+		$adminLogoUrl = ($adminLogoFile && file_exists(public_path('images/application/' . $adminLogoFile)))
+			? asset('images/application/' . $adminLogoFile)
+			: asset('img/Padma_logo.jpg');
+		$adminFaviconVersion = favicon_version();
+	@endphp
+	<link rel="icon" href="{{ url('/favicon.ico') }}?v={{ $adminFaviconVersion }}" />
+	<link rel="shortcut icon" href="{{ url('/favicon.ico') }}?v={{ $adminFaviconVersion }}" />
 	<!--plugins-->
 	<link href="{{ asset('admin/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css') }}" rel="stylesheet"/>
 	<link href="{{ asset('admin/assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
@@ -25,6 +34,7 @@
 	<link rel="stylesheet" href="{{ asset('admin/assets/css/dark-theme.css') }}" />
 	<link rel="stylesheet" href="{{ asset('admin/assets/css/semi-dark.css') }}" />
 	<link rel="stylesheet" href="{{ asset('admin/assets/css/header-colors.css') }}" />
+	@stack('styles')
 	<title>PADMA | Admin</title>
 	<style>
 		/* PADMA admin overrides - Teal/Cyan/Orange theme */
@@ -57,7 +67,7 @@
 		<div class="sidebar-wrapper" data-simplebar="true">
 			<div class="sidebar-header">
 				<div>
-					<img src="{{ asset('img/Padma_logo.jpg') }}" class="logo-icon" alt="PADMA logo">
+					<img src="{{ $adminLogoUrl }}" class="logo-icon" alt="PADMA logo">
 				</div>
 				<div>
 					<h4 class="logo-text" style="color:#5eead4;font-weight:700;">PADMA</h4>
@@ -181,6 +191,13 @@
 					</a>
 				</li>
 				<li>
+					<a href="{{ route('objectives.index') }}">
+						<div class="parent-icon"><i class='bx bx-list-ul'></i>
+						</div>
+						<div class="menu-title">Objectives</div>
+					</a>
+				</li>
+				<li>
 					<a href="{{ route('mission.vision.create') }}">
 						<div class="parent-icon"><i class='fadeIn animated bx bx-bullseye'></i>
 						</div>
@@ -221,14 +238,20 @@
 					<a href="javascript:;" class="has-arrow">
 						<div class="parent-icon"><i class='fadeIn animated bx bx-group'></i>
 						</div>
-						<div class="menu-title">Team Members</div>
+						<div class="menu-title">Human Resources</div>
 					</a>
 					<ul>
 						<li>
-                            <a href="{{ route('team.add') }}"><i class="bx bx-right-arrow-alt"></i>Add Member</a>
+	                            <a href="{{ route('advisory.add') }}"><i class="bx bx-right-arrow-alt"></i>Add Advisory Member</a>
 						</li>
 						<li>
-                            <a href="{{ route('team.index') }}"><i class="bx bx-right-arrow-alt"></i>All Members</a>
+	                            <a href="{{ route('advisory.index') }}"><i class="bx bx-right-arrow-alt"></i>All Advisory Members</a>
+						</li>
+						<li>
+	                            <a href="{{ route('staff.add') }}"><i class="bx bx-right-arrow-alt"></i>Add Staff</a>
+						</li>
+						<li>
+	                            <a href="{{ route('staff.index') }}"><i class="bx bx-right-arrow-alt"></i>All Staff</a>
 						</li>
 					</ul>
 				</li>
@@ -376,36 +399,6 @@
 						</li>
 						<li>
                             <a href="{{ route('project.archive.index') }}"><i class="bx bx-right-arrow-alt"></i>All Project</a>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class='fadeIn animated bx bx-map-alt'></i>
-						</div>
-						<div class="menu-title">Strategic Plan</div>
-					</a>
-					<ul>
-						<li>
-							<a href="{{ route('strategic_plans.create') }}"><i class="bx bx-right-arrow-alt"></i>Add Strategic Plan</a>
-						</li>
-						<li>
-							<a href="{{ route('strategic_plans.index') }}"><i class="bx bx-right-arrow-alt"></i>All Strategic Plan</a>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class='fadeIn animated bx bx-shield-quarter'></i>
-						</div>
-						<div class="menu-title">Policy and Guideline</div>
-					</a>
-					<ul>
-						<li>
-                            <a href="{{ route('policy.create') }}"><i class="bx bx-right-arrow-alt"></i>Add Policy and Guideline</a>
-						</li>
-						<li>
-                            <a href="{{ route('policy.index') }}"><i class="bx bx-right-arrow-alt"></i>All Policy and Guideline</a>
 						</li>
 					</ul>
 				</li>
@@ -793,11 +786,12 @@
 							</div>
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end">
-							{{-- <li><a class="dropdown-item" href="javascript:;"><i class="bx bx-user"></i><span>Profile</span></a>
-							</li> --}}
-							{{-- <li>
-								<div class="dropdown-divider mb-0"></div>
-							</li> --}}
+							<li>
+								<a class="dropdown-item" href="{{ route('admin.change-password') }}">
+									<i class='bx bx-lock-alt'></i><span>Change Password</span>
+								</a>
+							</li>
+							<li><div class="dropdown-divider mb-0"></div></li>
 							<li>
                                 <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
                                                     document.getElementById('logout-form').submit();">

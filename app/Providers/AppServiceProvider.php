@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -14,7 +15,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        // On shared cPanel hosting, the web root is separate from the Laravel app.
+        // Use instance (not bind) to override path.public correctly.
+        $publicPath = getenv('PUBLIC_PATH');
+        if ($publicPath) {
+            $this->app->instance('path.public', $publicPath);
+        }
     }
 
     /**
@@ -24,6 +30,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        paginator::useBootstrap();
+        Paginator::useBootstrap();
+
+        if (env('APP_FORCE_ROOT_URL')) {
+            URL::forceRootUrl(env('APP_FORCE_ROOT_URL'));
+        }
     }
 }

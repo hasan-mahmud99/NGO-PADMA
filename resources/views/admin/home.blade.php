@@ -38,22 +38,6 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card radius-10 border-start border-0 border-3 border-success shadow-sm">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div>
-                        <p class="mb-0 text-secondary">Team Members</p>
-                        <h4 class="my-1 text-success">{{ $teamCount }}</h4>
-                        <p class="mb-0 font-13 text-secondary">Staff & Execs</p>
-                    </div>
-                    <div class="widgets-icons-2 rounded-circle bg-gradient-ohhappiness text-white ms-auto"><i class='bx bx-user-pin'></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-3">
         <div class="card radius-10 border-start border-0 border-3 border-warning shadow-sm">
             <div class="card-body">
                 <div class="d-flex align-items-center">
@@ -202,9 +186,9 @@
         var distributionChart = new Chart(ctx2, {
             type: 'doughnut',
             data: {
-                labels: ['Projects', 'Programs', 'Team'],
+                labels: ['Projects', 'Programs', 'News'],
                 datasets: [{
-                    data: [{{ $projectCount }}, {{ $programCount }}, {{ $teamCount }}],
+                    data: [{{ $projectCount }}, {{ $programCount }}, {{ $newsCount }}],
                     backgroundColor: [
                         '#36a2eb',
                         '#ff6384',

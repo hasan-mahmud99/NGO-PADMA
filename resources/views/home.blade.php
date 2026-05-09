@@ -65,9 +65,12 @@ PADMA
                     The sole meaning of life is to serve humanity
                 </p>
 
-                <p class="text-secondary mb-5" style="line-height: 1.8; font-size: 1.1rem;">
-                    {{ optional($about_us)->description ?? 'PADMA (Polly Advancement & Disaster Management Association) is a community-focused organization established to support vulnerable communities in disaster-prone and underserved areas of Bangladesh through inclusive development and disaster risk reduction.' }}
+                <p class="text-secondary mb-3" style="line-height: 1.8; font-size: 1.1rem;">
+                    {{ Str::limit(strip_tags(optional($about_us)->description ?? 'PADMA (Polly Advancement & Disaster Management Association) is a community-focused organization established to support vulnerable communities in disaster-prone and underserved areas of Bangladesh through inclusive development and disaster risk reduction.'), 330) }}
                 </p>
+                <a href="{{ route('about.us') }}" class="text-decoration-none fw-semibold d-inline-flex align-items-center mb-5" style="color:#0f766e;">
+                    Read full background <i class="fa fa-arrow-right ms-2"></i>
+                </a>
 
                 <div class="d-flex gap-3 flex-wrap">
                     <a href="{{ route('programs.all') }}" class="btn btn-logo text-white fw-bold px-4 py-2 rounded-pill shadow-sm"><i class="fas fa-hand-holding-heart me-2"></i> Programs</a>
@@ -164,7 +167,7 @@ PADMA
                         <div>
                             <h4 class="fw-bold mb-1">Vision</h4>
                             <p class="text-muted mb-0">
-                                {{ optional($mission_vision)->vision ?? 'A resilient, educated and healthy haor region where communities are empowered, safe from disaster risks, and able to build sustainable livelihoods.' }}
+                                {{ strip_tags(optional($mission_vision)->vision ?? 'A resilient, educated and healthy haor region where communities are empowered, safe from disaster risks, and able to build sustainable livelihoods.') }}
                             </p>
                         </div>
                     </div>
@@ -180,7 +183,7 @@ PADMA
                         <div>
                             <h4 class="fw-bold mb-1">Mission</h4>
                             <p class="text-muted mb-0">
-                                {{ optional($mission_vision)->mission ?? 'Support haor communities through inclusive education, disaster preparedness and response, health and WASH services, and sustainable livelihood initiatives.' }}
+                                {{ strip_tags(optional($mission_vision)->mission ?? 'Support haor communities through inclusive education, disaster preparedness and response, health and WASH services, and sustainable livelihood initiatives.') }}
                             </p>
                         </div>
                     </div>
@@ -197,7 +200,7 @@ PADMA
                         <div>
                             <h4 class="fw-bold mb-1">Our Values</h4>
                             <p class="text-muted mb-0">
-                                {{ $mission_vision->values }}
+                                {{ strip_tags($mission_vision->values) }}
                             </p>
                         </div>
                     </div>
@@ -328,7 +331,7 @@ PADMA
     <div class="container bg-white px-2">
         <div class="pt-3 pb-3">
             <h3 class="text-center">Ongoing <span style="color:#22d3ee;">Projects</span></h3>
-            <p class="text-center text-secondary">PADMA’s ongoing projects address community needs and promote sustainable development.</p>
+            <p class="text-center text-secondary">PADMAâ€™s ongoing projects address community needs and promote sustainable development.</p>
         </div>
 
         {{-- card --}}
@@ -503,7 +506,7 @@ PADMA
                                         {{ \Carbon\Carbon::parse($data->created_at ?? now())->format('d M, Y') }}
                                     </p>
                                     <p class="card-text text-muted mb-4 flex-grow-1">
-                                        {{ Str::limit($data->description, 100, '...') }}
+                                        {{ Str::limit(strip_tags($data->description), 100, '...') }}
                                     </p>
                                     <a href="{{ route('latest.news.view',$data->id) }}" class="text-decoration-none fw-bold mt-auto" style="color:#2563eb;">
                                         Read More <i class="fa fa-arrow-right ms-1"></i>
@@ -572,14 +575,14 @@ PADMA
 
 
 {{-- Volunteer part --}}
-<div style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{{ asset('img/Volunteer-1.jfif') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+<div class="bg-light border-top border-bottom">
     <div class="container">
         <div class="row py-5 px-3">
             <div class="col-md-8 mx-auto text-center">
-                <h3 class="text-uppercase text-white fw-bold mb-3"><span style="color:#22d3ee;">Become</span> a Volunteer</h3>
+                <h3 class="text-uppercase text-dark fw-bold mb-3"><span style="color:#0ea5e9;">Become</span> a Volunteer</h3>
                 <div class="mx-auto mb-4" style="width: 60px; height: 3px; background: #22d3ee;"></div>
-                <p class="text-white lead mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
-                    Join PADMA as a volunteer or supporter to help drive impactful initiatives in education, disaster management, health &amp; nutrition, and WASH. Together we can strengthen community resilience and expand opportunities for those most in need.
+                <p class="text-secondary lead mb-4">
+                    Stand with PADMA as a volunteer and bring hope to communities through education, disaster response, health, and livelihood support.
                 </p>
                 <div>
                     <a href="{{ route('volunterr.opportunities') }}" class="btn btn-logo btn-lg px-5 py-3 fw-bold shadow-lg" style="border-radius: 50px; text-transform: uppercase; letter-spacing: 1px;">
@@ -592,12 +595,55 @@ PADMA
 </div>
 {{-- end of volunteer part --}}
 
+
+{{-- Impact part --}}
+<div style="background-image: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('{{asset('img/Impact.jfif')}}'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="container py-4">
+        <div class="row align-items-center py-4">
+            <div class="col-lg-5 mb-4 mb-lg-0 text-white">
+                <h5 class="text-uppercase ls-2 mb-2" style="color: #22d3ee; letter-spacing: 2px; font-size: 0.9rem;">Our Impact</h5>
+                <h2 class="display-6 fw-bold mb-3">People and Experience</h2>
+                <p class="text-white-50 mb-3 small">
+                    PADMA continues to serve communities with dedicated staff and long-term field experience.
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="row g-2">
+                        <div class="col-md-6 col-12">
+                            <div class="p-3 rounded-3 text-center h-100 hover-float" 
+                                 style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                                <div class="mb-2 d-inline-block p-2 rounded-circle" style="background: rgba(34, 211, 238, 0.2);">
+                                    <i class="fa-solid fa-users fa-lg" style="color: #22d3ee;"></i>
+                                </div>
+                                <h3 class="fw-bold text-white mb-0 h2">{{ $staff_total }}</h3>
+                                <p class="text-white-50 mb-0 small text-uppercase fw-bold" style="font-size: 0.7rem">Staff</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <div class="p-3 rounded-3 text-center h-100 hover-float" 
+                                 style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                                <div class="mb-2 d-inline-block p-2 rounded-circle" style="background: rgba(245, 158, 11, 0.2);">
+                                    <i class="fa-solid fa-calendar-check fa-lg" style="color: #f59e0b;"></i>
+                                </div>
+                                <h3 class="fw-bold text-white mb-0 h2">{{ $years_experience }}</h3>
+                                <p class="text-white-50 mb-0 small text-uppercase fw-bold" style="font-size: 0.7rem">Years of Experience</p>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- Impact part --}}
+
 {{-- Photo Gallery --}}
 <div class="bg-light">
     <div class="container bg-white">
         <div class="pt-5 pb-2">
             <h3 class="text-center">Photo <span style="color:#14b8a6;">Gallery</span></h3>
-            <p class="text-center text-secondary">Explore highlights from PADMA’s activities, events, and community engagements.</p>
+            <p class="text-center text-secondary">Explore highlights from PADMAâ€™s activities, events, and community engagements.</p>
         </div>
 
         {{-- photo --}}
@@ -640,7 +686,7 @@ PADMA
                                 @foreach ($gallery as $key => $data)
                                     <div class="carousel-item h-100 @if($key == 0) active @endif">
                                         <div class="d-flex align-items-center justify-content-center h-100">
-                                            <img src="{{ asset('images/'.$data['type'].'/'.$data['image']) }}" class="img-fluid" style="max-width: 100%; max-height: 95vh; height: auto; object-fit: contain;" alt="{{ $data['title'] }}">
+                                            <img src="{{ asset('images/'.$data['type'].'/'.$data['image']) }}" class="img-fluid" style="max-width: 98vw; max-height: 98vh; width: auto; height: auto; object-fit: contain;" alt="{{ $data['title'] }}">
                                         </div>
                                     </div>
                                 @endforeach
@@ -668,61 +714,12 @@ PADMA
 </div>
 {{-- End of Photo Gallery --}}
 
-{{-- Impact part --}}
-<div style="background-image: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('{{asset('img/Impact.jfif')}}'); background-size: cover; background-position: center; background-attachment: fixed;">
-    <div class="container py-4">
-        <div class="row align-items-center py-4">
-            <div class="col-lg-5 mb-4 mb-lg-0 text-white">
-                <h5 class="text-uppercase ls-2 mb-2" style="color: #22d3ee; letter-spacing: 2px; font-size: 0.9rem;">Our Impact</h5>
-                <h2 class="display-6 fw-bold mb-3">Transforming Communities Together</h2>
-                <p class="text-white-50 mb-3 small">
-                    Through sustainable development initiatives in northern Bangladesh, we are empowering individuals and fostering positive change. Join us in making a lasting difference.
-                </p>
-                <div class="d-flex text-white gap-4">
-                    <div class="border-start border-3 border-warning ps-3">
-                        <h2 class="fw-bold mb-0 text-warning fs-3">28</h2>
-                        <span class="small text-white-50">Years Experience</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-7">
-                <div class="row g-2">
-                    @if(isset($impact) && count($impact) > 0)
-                        @foreach($impact as $item)
-                        <div class="col-md-4 col-6">
-                            <div class="p-3 rounded-3 text-center h-100 hover-float" 
-                                 style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
-                                <div class="mb-2 d-inline-block p-2 rounded-circle" style="background: rgba(34, 211, 238, 0.2);">
-                                    <i class="{{ $item->icon ?? 'fa-solid fa-check' }} fa-lg" style="color: #22d3ee;"></i>
-                                </div>
-                                <h3 class="fw-bold text-white mb-0 h5">{{ $item->metric_value }}<span class="text-warning small" style="font-size: 0.7em">{{ $item->metric_unit }}</span></h3>
-                                <p class="text-white-50 mb-0 small text-uppercase fw-bold" style="font-size: 0.7rem">{{ $item->title }}</p>
-                            </div>
-                        </div>
-                        @endforeach
-                    @else
-                        {{-- Static fallback if no impact items --}}
-                        <div class="col-md-4 col-6">
-                           <div class="p-4 rounded-3 text-center h-100" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
-                                <h2 class="fw-bold text-white">100+</h2>
-                                <p class="text-white-50 small">Projects</p>
-                           </div>
-                        </div>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{{-- Impact part --}}
-
 {{-- Success Stories --}}
-<div class="stories-testimonial py-5" style="background-image: linear-gradient(rgba(11, 58, 67, 0.86), rgba(11, 58, 67, 0.86)), url('{{ asset('img/testimonial_back.jpg') }}');">
+<div class="stories-testimonial py-5" style="background: linear-gradient(135deg, #0b2538 0%, #134e6f 45%, #1e7ca0 100%);">
     <div class="container">
         <div class="text-center mb-5 text-white">
             <h3 class="fw-bold">Testimonial</h3>
-            <p class="text-white-50 mb-0">Real stories of transformation and hope from the communities we serve.</p>
+            <p class="mb-0" style="color:#d9ecf8;">Real stories of transformation and hope from the communities we serve.</p>
         </div>
 
         @if($stories->count() > 0)
@@ -731,7 +728,7 @@ PADMA
                     @foreach($stories as $index => $story)
                         <div class="carousel-item @if($index === 0) active @endif">
                             <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
-                                <div class="text-center px-3" style="max-width: 980px;">
+                                <div class="text-center px-3 py-4 py-lg-5 rounded-4 shadow border" style="max-width: 980px; background: rgba(255,255,255,0.94); border-color: rgba(14,165,233,0.35) !important;">
                                     <div class="d-flex justify-content-center mb-3">
                                         @if($story->image)
                                             <img src="{{ asset('images/stories/'.$story->image) }}" class="story-avatar" alt="{{ $story->title }}">
@@ -740,14 +737,14 @@ PADMA
                                         @endif
                                     </div>
 
-                                    <h4 class="text-white fw-bold mb-1">{{ $story->beneficiary_name ?? 'Success Story' }}</h4>
+                                    <h4 class="fw-bold mb-1" style="color:#0f172a;">{{ $story->beneficiary_name ?? 'Success Story' }}</h4>
                                     @if(!empty($story->date))
-                                        <div class="text-white-50 mb-3">{{ \Carbon\Carbon::parse($story->date)->format('M d, Y') }}</div>
+                                        <div class="text-secondary mb-3">{{ \Carbon\Carbon::parse($story->date)->format('M d, Y') }}</div>
                                     @else
                                         <div class="mb-3"></div>
                                     @endif
 
-                                    <p class="text-white fs-5" style="line-height: 1.9;">
+                                    <p class="fs-5" style="line-height: 1.9; color:#334155;">
                                         <i class="bx bxs-quote-alt-left quote-icon-left"></i>
                                         {{ Str::limit(strip_tags($story->description), 300) }}
                                         <i class="bx bxs-quote-alt-right quote-icon-right"></i>
@@ -759,16 +756,16 @@ PADMA
                 </div>
 
                 <button class="carousel-control-prev" type="button" data-bs-target="#homeStoriesCarousel" data-bs-slide="prev" aria-label="Previous">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="carousel-control-prev-icon" aria-hidden="true" style="background-color:#ef233c; border-radius:50%; padding:20px;"></span>
                 </button>
                 <button class="carousel-control-next" type="button" data-bs-target="#homeStoriesCarousel" data-bs-slide="next" aria-label="Next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="carousel-control-next-icon" aria-hidden="true" style="background-color:#ef233c; border-radius:50%; padding:20px;"></span>
                 </button>
             </div>
         @else
             <div class="text-center py-5">
-                <i class="fas fa-heart fa-3x text-white opacity-75 mb-3"></i>
-                <p class="text-white-50 mb-0">No success stories available yet.</p>
+                <i class="fas fa-heart fa-3x mb-3" style="color:#0f766e;"></i>
+                <p class="text-secondary mb-0">No success stories available yet.</p>
             </div>
         @endif
     </div>
@@ -795,7 +792,7 @@ PADMA
                         </div>
                     @endif
 
-                    <form action="{{ route('user.subscribe') }}" method="post" class="row g-3 justify-content-center">
+                    <form id="subscribeForm" action="{{ route('user.subscribe') }}" method="post" class="row g-3 justify-content-center">
                         @csrf
                         <div class="col-md-5">
                             <div class="input-group">
@@ -815,6 +812,12 @@ PADMA
                                 <div class="text-danger small mt-1 text-start">{{ $message }}</div>
                             @enderror
                         </div>
+                        <input type="hidden" name="g-recaptcha-response" id="subscribeRecaptchaToken">
+                        <div class="col-12 text-center">
+                            @error('g-recaptcha-response')
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
+                        </div>
                         <div class="col-md-2">
                             <button class="btn btn-logo w-100 fw-bold text-white shadow-sm" type="submit" style="border: none;">Subscribe</button>
                         </div>
@@ -829,6 +832,8 @@ PADMA
 @endsection
 
 @push('js')
+
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
 
 <script>
     // Move all modals to body so they work even when inside hidden carousel slides
@@ -849,6 +854,30 @@ PADMA
         });
         carousel.to(index);
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var subscribeForm = document.getElementById('subscribeForm');
+        if (!subscribeForm || typeof grecaptcha === 'undefined') {
+            return;
+        }
+
+        subscribeForm.addEventListener('submit', function(e) {
+            var tokenField = document.getElementById('subscribeRecaptchaToken');
+            if (tokenField && tokenField.value) {
+                return;
+            }
+
+            e.preventDefault();
+            grecaptcha.ready(function() {
+                grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', { action: 'subscribe' }).then(function(token) {
+                    if (tokenField) {
+                        tokenField.value = token;
+                    }
+                    subscribeForm.submit();
+                });
+            });
+        });
+    });
 </script>
 
 @endpush

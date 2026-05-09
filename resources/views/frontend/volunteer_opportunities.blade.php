@@ -32,9 +32,9 @@
   <section class="py-5 bg-light">
     <div class="container" data-aos="fade-up">
       @if(isset($volunteers) && count($volunteers) > 0)
-        <div class="row g-4">
+        <div class="row g-4 justify-content-center">
           @foreach($volunteers as $volunteer)
-          <div class="col-lg-6">
+          <div class="col-lg-8 col-xl-6">
             <div class="card h-100 border-0 shadow-sm" style="transition: all 0.3s;">
               <div class="card-body p-4">
                 <!-- Position Header -->
